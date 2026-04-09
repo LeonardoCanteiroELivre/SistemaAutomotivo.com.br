@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoGestão — Sistema de Gestão Automotiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loader-wrapper" id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">🚗 AutoGestão</div>
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Carregando sistema...</div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">🚗 AutoGestão</div>
+    <div class="logo-sub">Sistema de Gestão</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-label">Principal</div>
+      <div class="nav-item active" onclick="navigate('dashboard')"><span class="icon">📊</span> Dashboard</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Cadastros</div>
+      <div class="nav-item" onclick="navigate('clientes')"><span class="icon">👥</span> Clientes</div>
+      <div class="nav-item" onclick="navigate('funcionarios')"><span class="icon">👤</span> Funcionários</div>
+      <div class="nav-item" onclick="navigate('itens')"><span class="icon">🔧</span> Itens / Peças</div>
+      <div class="nav-item" onclick="navigate('veiculos')"><span class="icon">🚙</span> Veículos</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Operacional</div>
+      <div class="nav-item" onclick="navigate('ordens')"><span class="icon">📋</span> Ordens de Serviço</div>
+      <div class="nav-item" onclick="navigate('estoque')"><span class="icon">📦</span> Estoque</div>
+      <div class="nav-item" onclick="navigate('notas')"><span class="icon">🧾</span> Notas Fiscais</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Financeiro</div>
+      <div class="nav-item" onclick="navigate('financeiro')"><span class="icon">💰</span> Fluxo de Caixa</div>
+      <div class="nav-item" onclick="navigate('contas')"><span class="icon">📅</span> Contas / Boletos</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">RH</div>
+      <div class="nav-item" onclick="navigate('ponto')"><span class="icon">⏰</span> Ponto Eletrônico</div>
+      <div class="nav-item" onclick="navigate('salarios')"><span class="icon">💳</span> Folha de Salários</div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar">G</div>
+      <div class="user-info">
+        <div class="user-name">Gerente Geral</div>
+        <div class="user-role">Administrador</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:14px;flex:1;">
+      <div class="page-title" id="page-title">Dashboard</div>
+      <div class="search-bar" style="max-width:400px; margin-left:20px;">
+        <span>🔍</span>
+        <input type="text" id="global-search" placeholder="Busca global (Clientes, OS, Veículos...)" oninput="handleGlobalSearch(this.value)">
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="live-clock" id="clock">00:00:00</div>
+      <div class="notification-btn" onclick="toggleNotifPanel()" title="Notificações">
+        🔔
+        <div class="notif-badge" id="notif-count">4</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content" id="content">
+    <!-- Pages rendered via JS -->
+  </div>
+</div>
+
+<!-- GLOBAL SEARCH RESULTS -->
+<div class="search-results-overlay" id="global-search-results"></div>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel-header">🔔 Notificações</div>
+  <div id="notif-list">
+    <div class="notif-item">
+      <div class="notif-dot"></div>
+      <div>
+        <div class="notif-text">⚠️ <strong>Boleto vencendo em 2 dias</strong> — Fornecedor Autopeças BR: R$1.450,00</div>
+        <div class="notif-time">Hoje, 09:00</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-dot warn"></div>
+      <div>
+        <div class="notif-text">🔧 <strong>OS #047 aguardando peça</strong> — Veículo: Fiat Strada do Sr. João</div>
+        <div class="notif-time">Hoje, 08:30</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-dot"></div>
+      <div>
+        <div class="notif-text">📦 <strong>Estoque crítico</strong> — Filtro de óleo abaixo do mínimo (2 unid.)</div>
+        <div class="notif-time">Ontem, 17:45</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-dot info"></div>
+      <div>
+        <div class="notif-text">💰 <strong>Conta a receber</strong> — Cliente Maria: R$850,00 vence em 3 dias</div>
+        <div class="notif-time">Ontem, 14:20</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLTIP -->
+<div class="tooltip hidden" id="tooltip"></div>
+
+<!-- MODAL CONTAINER -->
+<div id="modal-container"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
